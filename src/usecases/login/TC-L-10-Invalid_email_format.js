@@ -1,0 +1,34 @@
+import selectors from "../../../config/selectors.js";
+import config from "../../../config/config.js";
+import { click, typeText, sleep } from "../../helpers/actions.js";
+
+export default async function Invalid_Email_Format(page) {
+  console.log("> Invalid Email Format");
+  await page.goto(config.baseUrl, { waitUntil: "networkidle2" });
+
+  await typeText(page, selectors.usernameField, "abc@@.com", { delay: 200 });
+  await typeText(page, selectors.passwordField, config.CorrectPassword, { delay: 200 });
+ // Wait for the login API response and click login at the same time
+   const [response] = await Promise.all([
+     page.waitForResponse(res =>
+       res.url().includes('https://testing.gotobots.com/api/api/users/signin') && res.request().method() === 'POST'
+     ),
+     click(page, selectors.loginButton)
+   ]);
+
+   const apiResponse = await response.json();
+     console.log("API response from backend:", apiResponse);
+     // Wait for the alert/message to appear
+     await page.waitForSelector(selectors.loginErrorMessage, { timeout: 5000 });
+     // Get the message text
+     const alertText = await page.$eval(selectors.loginErrorMessage, el => el.innerText.trim());
+     console.log("Frontend alert message:", alertText);
+
+    const afterlofinUrl = page.url();
+    console.log("  - After login URL:", afterlofinUrl);
+    if (afterlofinUrl !== config.baseUrl + "user/dashboard") {
+      console.log("  - ❌ Login failed - did not reach dashboard");
+    }else { 
+    console.log("  - ✅ Login Successful");
+    }
+}

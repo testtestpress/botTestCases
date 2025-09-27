@@ -1,0 +1,18 @@
+import selectors from "../../../config/selectors.js";
+import config from "../../../config/config.js";
+import { click, typeText, sleep } from "../../helpers/actions.js";
+
+export default async function SQL_Injection_Attempt(page) {
+  console.log("> SQL Injection Attempt in Email");
+  await page.goto(config.baseUrl, { waitUntil: "networkidle2" });
+
+  const sqlPayload = "' OR 1=1; --";
+  await typeText(page, selectors.usernameField, sqlPayload, { delay: 200 });
+  await typeText(page, selectors.passwordField, "randomPassword", { delay: 200 });
+  await click(page, selectors.loginButton);
+
+  // Wait for error message
+  await page.waitForSelector(selectors.loginErrorMessage, { timeout: 5000 });
+  const alertText = await page.$eval(selectors.loginErrorMessage, el => el.textContent.trim());
+  console.log("  - Frontend alert message:", alertText);
+}
