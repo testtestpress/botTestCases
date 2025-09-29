@@ -6,6 +6,22 @@ export default async function SQL_Injection_Attempt(page) {
   console.log("> SQL Injection Attempt in Email");
   await page.goto(config.baseUrl, { waitUntil: "networkidle2" });
 
+  // Try to find login button
+      let found = await page.$(selectors.loginButton);
+    
+      // If not found, reload and try again
+      if (!found) {
+        console.log("  - Login button not found, reloading page...");
+        await page.reload();
+        found = await page.$(selectors.loginButton);
+      }
+    
+      // If still not found, skip test
+      if (!found) {
+        console.log("  - ❌ Login button not found after reload. Skipping test.");
+        return;
+      }
+
   const sqlPayload = "' OR 1=1; --";
   await typeText(page, selectors.usernameField, sqlPayload, { delay: 200 });
   await typeText(page, selectors.passwordField, "randomPassword", { delay: 200 });

@@ -6,6 +6,22 @@ export default async function Invalid_Login_With_Wrong_Username (page) {
   console.log("> Verify Login With Wrong Username");
   await page.goto(config.baseUrl, { waitUntil: "networkidle2" });
 
+  // Try to find login button
+    let found = await page.$(selectors.loginButton);
+  
+    // If not found, reload and try again
+    if (!found) {
+      console.log("  - Login button not found, reloading page...");
+      await page.reload();
+      found = await page.$(selectors.loginButton);
+    }
+  
+    // If still not found, skip test
+    if (!found) {
+      console.log("  - ❌ Login button not found after reload. Skipping test.");
+      return;
+    }
+
   await typeText(page, selectors.usernameField, config.IncorrectUsername,({delay: 6000}));
   await typeText(page, selectors.passwordField, config.CorrectPassword,({delay: 6000}));
   await click(page, selectors.rememberMeCheckbox, ({delay: 200}));

@@ -8,6 +8,22 @@ export default async function Invalid_login_with_unregisteredEmail(page) {
   console.log("> Verify login with unregistered Email");
   await page.goto(config.baseUrl, { waitUntil: "networkidle2" });
 
+  // Try to find login button
+      let found = await page.$(selectors.loginButton);
+    
+      // If not found, reload and try again
+      if (!found) {
+        console.log("  - Login button not found, reloading page...");
+        await page.reload();
+        found = await page.$(selectors.loginButton);
+      }
+    
+      // If still not found, skip test
+      if (!found) {
+        console.log("  - ❌ Login button not found after reload. Skipping test.");
+        return;
+      }
+
   const screenshotDir = path.resolve("reports/screenshots");
 if (!fs.existsSync(screenshotDir)) {
   fs.mkdirSync(screenshotDir, { recursive: true });

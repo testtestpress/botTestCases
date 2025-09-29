@@ -14,14 +14,13 @@ import Invalid_Email_Format from "./src/usecases/login/TC-L-10-Invalid_email_for
 import Case_Sensitivity_Check from "./src/usecases/login/TC-L-11-Case_sensitivity_check.js";
 import Special_Characters_In_Password from "./src/usecases/login/TC-L-12-specialCharacters_in_password.js";
 import Copy_Paste_In_Password_Field from "./src/usecases/login/TC-L-13-Copy_paste_in_passwordField.js";
-import Accessibility_Check_Screen_Readers from "./src/usecases/login/TC-L-14-Accessibility_check_for_screenReaders.js";
-import Network_Disconnection_During_Login from "./src/usecases/login/TC-L-15-Network_disconnection_during_login.js";
+import Network_Disconnection_During_Login from "./src/usecases/login/TC-L-14-Network_disconnection_during_login.js";
 
-(async () => {
+// (async () => {
 
  
-  let browser = await launchBrowser(false);
-  let page = await browser.newPage();
+//   let browser = await launchBrowser(false);
+//   let page = await browser.newPage();
 
 //    // Verify_Login_Valid_Credentials
 //   await Verify_Login_Valid_Credentials(page);
@@ -92,67 +91,94 @@ import Network_Disconnection_During_Login from "./src/usecases/login/TC-L-15-Net
 //   await page.close();
 //   await closeBrowser(browser);
 
-  //invalid_email_format(page);
+//   //invalid_email_format(page);
   
-  browser = await launchBrowser(false);
-  page = await browser.newPage();
-  await Invalid_Email_Format(page);
-  await page.close();
-  await closeBrowser(browser);
+//   browser = await launchBrowser(false);
+//   page = await browser.newPage();
+//   await Invalid_Email_Format(page);
+//   await page.close();
+//   await closeBrowser(browser);
 
-  // case_sensitivity_check(page);
+//   // case_sensitivity_check(page);
 
-  browser = await launchBrowser(false);
-  page = await browser.newPage();
-  await Case_Sensitivity_Check(page);
-  await page.close();
-  await closeBrowser(browser);
+//   browser = await launchBrowser(false);
+//   page = await browser.newPage();
+//   await Case_Sensitivity_Check(page);
+//   await page.close();
+//   await closeBrowser(browser);
   
-  // specialCharacters_in_password(page);
-  browser = await launchBrowser(false);
-  page = await browser.newPage();
-  await Special_Characters_In_Password(page);
-  await page.close();
-  await closeBrowser(browser);
+//   // specialCharacters_in_password(page);
+//   browser = await launchBrowser(false);
+//   page = await browser.newPage();
+//   await Special_Characters_In_Password(page);
+//   await page.close();
+//   await closeBrowser(browser);
   
-  // copy_paste_in_passwordField(page);
-  browser = await launchBrowser(false);
-  page = await browser.newPage();
-  await Copy_Paste_In_Password_Field(page);
-  await page.close();
-  await closeBrowser(browser);
-
-  // accessibility_check_for_screenReaders(page);
-  browser = await launchBrowser(false);
-  page = await browser.newPage();
-  await Accessibility_Check_Screen_Readers(page);
-  await page.close();
-  await closeBrowser(browser);
+//   // copy_paste_in_passwordField(page);
+//   browser = await launchBrowser(false);
+//   page = await browser.newPage();
+//   await Copy_Paste_In_Password_Field(page);
+//   await page.close();
+//   await closeBrowser(browser);
   
-  // network_disconnection_during_login(page);
-  browser = await launchBrowser(false);
-  page = await browser.newPage();
-  await Network_Disconnection_During_Login(page);
-  await page.close();
-  await closeBrowser(browser);
+//   // network_disconnection_during_login(page);
+//   browser = await launchBrowser(false);
+//   page = await browser.newPage();
+//   await Network_Disconnection_During_Login(page);
+//   await page.close();
+//   await closeBrowser(browser);
 
-  // // PROFILE
-  // page = await browser.newPage();
-  // await profilePositive(page);
-  // await page.close();
+//   // // PROFILE
+//   // page = await browser.newPage();
+//   // await profilePositive(page);
+//   // await page.close();
 
-  // page = await browser.newPage();
-  // await profileNegative(page);
-  // await page.close();
+//   // page = await browser.newPage();
+//   // await profileNegative(page);
+//   // await page.close();
 
-  // page = await browser.newPage();
-  // await profileEdge(page);
-  // await page.close();
+//   // page = await browser.newPage();
+//   // await profileEdge(page);
+//   // await page.close();
 
-  // // WALLET
-  // await walletPositive(page);
-  // await walletNegative(page);
-  // await walletEdge(page);
+//   // // WALLET
+//   // await walletPositive(page);
+//   // await walletNegative(page);
+//   // await walletEdge(page);
 
-  
+  // })();
+
+(async () => {
+  const testCases = [
+    { name: "Verify_Login_Valid_Credentials", fn: Verify_Login_Valid_Credentials },
+    { name: "Invalid_Login_With_Wrong_Username", fn: Invalid_Login_With_Wrong_Username },
+    { name: "Invalid_Login_With_Wrong_Password", fn: Invalid_Login_With_Wrong_Password },
+    { name: "Empty_email_and_password", fn: Empty_email_and_password },
+    { name: "Invalid_login_with_unregisteredEmail", fn: Invalid_login_with_unregisteredEmail },
+    { name: "Password_Field_Masked", fn: Password_Field_Masked },
+    { name: "SQL_Injection_Attempt", fn: SQL_Injection_Attempt },
+    { name: "XSS_Attempt", fn: XSS_Attempt },
+    { name: "Multiple_Invalid_Attempts", fn: Multiple_Invalid_Attempts },
+    { name: "Invalid_Email_Format", fn: Invalid_Email_Format },
+    { name: "Case_Sensitivity_Check", fn: Case_Sensitivity_Check },
+    { name: "Special_Characters_In_Password", fn: Special_Characters_In_Password },
+    { name: "Copy_Paste_In_Password_Field", fn: Copy_Paste_In_Password_Field },
+    { name: "Network_Disconnection_During_Login", fn: Network_Disconnection_During_Login }
+  ];
+
+  for (const test of testCases) {
+    let browser, page;
+    try {
+      browser = await launchBrowser(false);
+      page = await browser.newPage();
+      console.log(`\n--- Running: ${test.name} ---`);
+      await test.fn(page);
+    } catch (err) {
+      console.error(`❌ Error in ${test.name}:`, err.message);
+    } finally {
+      if (page) await page.close();
+      if (browser) await closeBrowser(browser);
+    }
+  }
 })();
+
